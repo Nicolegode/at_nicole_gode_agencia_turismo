@@ -1,0 +1,48 @@
+@page
+@model AgenciaTurismo.Pages.Pacotes.PacotesIndexModel
+@{
+    ViewData["Title"] = "Pacotes";
+}
+<h1>Pacotes</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Título</th>
+        <th>Destinos</th>
+        <th>Data</th>
+        <th>Vagas (por pacote)</th>
+        <th>Vagas disponíveis</th>
+        <th>Preço</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model.Pacotes)
+    {
+        var vagasDisponiveis = p.CapacidadeMaxima - (p.Reservas?.Count ?? 0);
+        <tr>
+            <td>@p.Titulo</td>
+            <td>
+                @string.Join(", ", p.Destinos?.Select(d => $"{d.Cidade} ({d.Pais})") ?? Enumerable.Empty<string>())
+            </td>
+            <td>@p.DataInicio.ToString("dd/MM/yyyy")</td>
+            <td>@p.CapacidadeMaxima</td>
+            <td>
+                @if (vagasDisponiveis <= 0)
+                {
+                    <span class="badge bg-danger">Esgotado</span>
+                }
+                else
+                {
+                    @vagasDisponiveis
+                }
+            </td>
+            <td>@p.Preco.ToString("C")</td>
+            <td>
+                <a asp-page="Delete" asp-route-id="@p.Id" class="btn btn-outline-danger btn-sm">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,17 @@
+﻿@page
+@model AgenciaTurismo.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+<h1>Agência de Turismo</h1>
+<p>Faça login para gerenciar Pacotes e Reservas.</p>
+
+<p>
+    @if (User?.Identity?.IsAuthenticated == true) {
+        <a class="btn btn-outline-secondary" href="/Pacotes">Pacotes</a>
+        <a class="btn btn-outline-secondary" href="/Reservas/Create">Nova Reserva</a>
+        <a class="btn btn-danger" href="/Logout">Sair</a>
+    } else {
+        <a class="btn btn-primary" href="/Login">Login</a>
+    }
+</p>

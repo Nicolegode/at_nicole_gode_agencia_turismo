@@ -1,0 +1,43 @@
+@page
+@model AgenciaTurismo.Pages.Pacotes.CreateModel
+@{
+    ViewData["Title"] = "Novo Pacote";
+}
+
+<h1>Novo Pacote</h1>
+<hr />
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="PacoteTuristico.Titulo" class="form-label">Título</label>
+        <input asp-for="PacoteTuristico.Titulo" class="form-control" />
+        <span asp-validation-for="PacoteTuristico.Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PacoteTuristico.DataInicio" class="form-label">Data de Início</label>
+        <input asp-for="PacoteTuristico.DataInicio" class="form-control" />
+        <span asp-validation-for="PacoteTuristico.DataInicio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PacoteTuristico.CapacidadeMaxima" class="form-label">Capacidade Máxima</label>
+        <input asp-for="PacoteTuristico.CapacidadeMaxima" class="form-control" />
+        <span asp-validation-for="PacoteTuristico.CapacidadeMaxima" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PacoteTuristico.Preco" class="form-label">Preço</label>
+        <input asp-for="PacoteTuristico.Preco" class="form-control" />
+        <span asp-validation-for="PacoteTuristico.Preco" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a class="btn btn-secondary" asp-page="/Pacotes/Index">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

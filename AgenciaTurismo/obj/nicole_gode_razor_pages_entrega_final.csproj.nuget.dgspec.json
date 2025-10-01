@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/arthurluz/Library/Mobile Documents/com~apple~CloudDocs/faculdade_nicole/dotnet/dotnet/nicole_gode_razor_pages_entrega_final/nicole_gode_razor_pages_entrega_final.csproj": {}
+  },
+  "projects": {
+    "/Users/arthurluz/Library/Mobile Documents/com~apple~CloudDocs/faculdade_nicole/dotnet/dotnet/nicole_gode_razor_pages_entrega_final/nicole_gode_razor_pages_entrega_final.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/arthurluz/Library/Mobile Documents/com~apple~CloudDocs/faculdade_nicole/dotnet/dotnet/nicole_gode_razor_pages_entrega_final/nicole_gode_razor_pages_entrega_final.csproj",
+        "projectName": "nicole_gode_razor_pages_entrega_final",
+        "projectPath": "/Users/arthurluz/Library/Mobile Documents/com~apple~CloudDocs/faculdade_nicole/dotnet/dotnet/nicole_gode_razor_pages_entrega_final/nicole_gode_razor_pages_entrega_final.csproj",
+        "packagesPath": "/Users/arthurluz/.nuget/packages/",
+        "outputPath": "/Users/arthurluz/Library/Mobile Documents/com~apple~CloudDocs/faculdade_nicole/dotnet/dotnet/nicole_gode_razor_pages_entrega_final/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/arthurluz/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Authentication.Cookies": {
+              "target": "Package",
+              "version": "[2.3.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "System.ComponentModel.Annotations": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/Users/arthurluz/.dotnet/sdk/8.0.414/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

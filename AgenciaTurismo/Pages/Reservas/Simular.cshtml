@@ -1,0 +1,42 @@
+@page
+@model AgenciaTurismo.Pages.Reservas.SimularModel
+@{
+    ViewData["Title"] = "Simular Valor da Reserva";
+}
+
+<h1>Simular Valor da Reserva</h1>
+<hr />
+
+<form method="post" class="col-12 col-md-6 col-lg-5">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Pacote</label>
+        <select asp-for="PacoteTuristicoId" class="form-select" asp-items="Model.PacotesSelect"></select>
+        <span asp-validation-for="PacoteTuristicoId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Quantidade de Participantes</label>
+        <input asp-for="Participantes" class="form-control" type="number" min="1" />
+        <span asp-validation-for="Participantes" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Calcular</button>
+        <a class="btn btn-secondary" asp-page="/Pacotes/Index">Voltar</a>
+    </div>
+</form>
+
+@if (Model.MostrouResultado)
+{
+    <hr />
+    <div class="alert alert-info col-12 col-md-6 col-lg-5">
+        <p><strong>Pacote:</strong> @Model.PacoteTitulo</p>
+        <p><strong>Preço unitário:</strong> @Model.PrecoUnitario.ToString("C")</p>
+        <p><strong>Participantes:</strong> @Model.Participantes</p>
+        <p class="mb-0"><strong>Total:</strong> @Model.TotalCalculado.ToString("C")</p>
+    </div>
+}
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

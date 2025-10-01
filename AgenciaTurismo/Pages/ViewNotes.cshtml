@@ -1,0 +1,62 @@
+@page
+@model AgenciaTurismo.Pages.ViewNotesModel
+@{
+    ViewData["Title"] = "Notas";
+}
+
+<h1>Notas (.txt)</h1>
+
+<div class="row">
+    <div class="col-lg-6">
+        <h4>Criar nova anotação</h4>
+        <form method="post" asp-page-handler="Save">
+            <div class="mb-3">
+                <label class="form-label">Título do arquivo (opcional)</label>
+                <input class="form-control" asp-for="InputTitle" placeholder="ex: ideias-da-viagem" />
+                <div class="form-text">Se vazio, usaremos data/hora como nome.</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Conteúdo</label>
+                <textarea class="form-control" asp-for="InputText" rows="6" placeholder="Escreva sua anotação aqui..."></textarea>
+                <span class="text-danger" asp-validation-for="InputText"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar .txt</button>
+        </form>
+    </div>
+
+    <div class="col-lg-6">
+        <h4>Arquivos salvos</h4>
+        @if (Model.Files?.Any() == true)
+        {
+            <ul class="list-group">
+                @foreach (var f in Model.Files)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>@f</span>
+                        <a class="btn btn-sm btn-outline-secondary" asp-page="./ViewNotes" asp-route-file="@f">Abrir</a>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">Nenhum arquivo encontrado em <code>wwwroot/files</code>.</p>
+        }
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.SelectedFileName))
+{
+    <hr />
+    <h4>Visualizando: @Model.SelectedFileName</h4>
+    <div class="mb-2">
+        <a class="btn btn-sm btn-outline-secondary" href="/files/@Model.SelectedFileName" target="_blank">Baixar</a>
+    </div>
+    <pre class="p-3 border bg-light" style="white-space: pre-wrap;">@Model.SelectedFileContent</pre>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

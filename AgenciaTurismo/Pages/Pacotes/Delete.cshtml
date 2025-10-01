@@ -1,0 +1,11 @@
+@page "{id:int}"
+@model AgenciaTurismo.Pages.Pacotes.PacotesDeleteModel
+@{
+    ViewData["Title"] = "Excluir Pacote";
+}
+<h1>Excluir Pacote</h1>
+<p>Tem certeza que deseja excluir o pacote <strong>@Model.Pacote?.Titulo</strong>?</p>
+<form method="post">
+    <button type="submit" class="btn btn-danger">Confirmar Exclusão (Lógica)</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+</form>
